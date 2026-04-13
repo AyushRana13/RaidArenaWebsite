@@ -141,10 +141,10 @@ export default function About() {
                 key={i}
                 className="absolute w-1 h-1 bg-amber-500 rounded-full animate-ember"
                 style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 5}s`,
-                  animationDuration: `${3 + Math.random() * 4}s`,
+                  left: `${(i * 37) % 100}%`,
+                  top: `${(i * 61) % 100}%`,
+                  animationDelay: `${(i * 2.3) % 5}s`,
+                  animationDuration: `${3 + (i % 4)}s`,
                   boxShadow: "0 0 10px 2px rgba(245, 158, 11, 0.8)",
                 }}
               />

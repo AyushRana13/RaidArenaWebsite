@@ -197,7 +197,7 @@ export default function FightForHonor() {
               <div className="mb-1 sm:mb-2 md:mb-4 text-sm sm:text-2xl md:text-4xl text-[#652500]">📈</div>
               <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#652500] leading-tight">Going</p>
               <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#652500] leading-tight mb-0.5 sm:mb-2 md:mb-3">Zero to One</p>
-              <p className="text-[#652500]/70 text-[6px] sm:text-[10px] md:text-base leading-relaxed font-sans">If you're navigating a new business unit, or a new venture entirely, or breaking into a new market</p>
+              <p className="text-[#652500]/70 text-[6px] sm:text-[10px] md:text-base leading-relaxed font-sans">If you&apos;re navigating a new business unit, or a new venture entirely, or breaking into a new market</p>
             </div>
             <div className="mt-1 sm:mt-4 md:mt-6 w-4 sm:w-8 md:w-12 h-[1px] md:h-0.5 bg-black/20 rounded-full relative z-10" />
           </div>
@@ -214,7 +214,7 @@ export default function FightForHonor() {
               <div className="mb-1 sm:mb-2 md:mb-4 text-sm sm:text-2xl md:text-4xl text-[#652500]">⚙️</div>
               <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#652500] leading-tight">Scaling from</p>
               <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#652500] leading-tight mb-0.5 sm:mb-2 md:mb-3">One to N</p>
-              <p className="text-[#652500]/70 text-[6px] sm:text-[10px] md:text-base leading-relaxed font-sans">If you've achieved Product/ Service Market Fit, and are looking to scale your business to new heights</p>
+              <p className="text-[#652500]/70 text-[6px] sm:text-[10px] md:text-base leading-relaxed font-sans">If you&apos;ve achieved Product/ Service Market Fit, and are looking to scale your business to new heights</p>
             </div>
             <div className="mt-1 sm:mt-4 md:mt-6 w-4 sm:w-8 md:w-12 h-[1px] md:h-0.5 bg-[#652500]/20 rounded-full relative z-10" />
           </div>

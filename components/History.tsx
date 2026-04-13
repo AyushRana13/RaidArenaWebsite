@@ -373,7 +373,6 @@ function FinalCard({
 function buildCurvePath(count: number): string {
   // Each panel is 100vw. We just build a path in a coordinate system where
   // width = count * 100 and height = 80 (the SVG viewBox height).
-  const totalW = count * 100; // in vw/percentage units
   const mid = 40; // vertical center of the 80px-tall SVG
 
   // Simple approach: cubic bezier from left to right with gentle amplitude
