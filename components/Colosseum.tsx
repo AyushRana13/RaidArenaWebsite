@@ -5,10 +5,12 @@ export default function Colosseum() {
     <section className="relative w-full h-[110vh] md:h-[130vh] flex flex-col justify-end z-10 overflow-hidden">
       {/* ── Layer 1: The Arena Image ── */}
       <div className="absolute inset-0 w-full h-full">
+        {/* The Arena image restored from github main repository */}
         <Image
           src="/colosseum.webp"
           alt="The Arena"
           fill
+          sizes="100vw"
           className="object-cover object-center"
           priority
         />

@@ -173,8 +173,8 @@ export default function FightForHonor() {
           The Arena Awaits
         </p>
         <div className="framer-1pi7hq9" style={{ transform: "none" }}>
-          <p dir="auto" className="framer-text font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white px-2" style={{ "--font-selector": "R0Y7SW5zdHJ1bWVudCBTZXJpZi1yZWd1bGFy", "--framer-font-family": "&quot", "--framer-font-size": "auto", "--framer-text-color": "var(--token-20608b9f-0145-4a1e-b971-ee948ebbb015, rgb(255, 255, 255))" } as React.CSSProperties}>
-            Where are you <span className="framer-text italic text-sand-gradient" style={{ "--font-selector": "R0Y7SW5zdHJ1bWVudCBTZXJpZi1pdGFsaWM=", "--framer-font-style": "italic" } as React.CSSProperties}>in</span> your journey?
+          <p dir="auto" className="framer-text font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white px-2">
+            Where are you <span className="framer-text italic text-sand-gradient">in</span> your journey?
           </p>
         </div>
       </div>

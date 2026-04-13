@@ -7,16 +7,12 @@ import { Menu, X } from "lucide-react";
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 50);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -52,17 +48,11 @@ export default function Navbar() {
               style={{
                 borderWidth: "1px",
                 borderColor: "#e69e22",
-                color: "#e69e22",
-                backgroundColor: "transparent",
+                color: isHovered ? "black" : "#e69e22",
+                backgroundColor: isHovered ? "#e69e22" : "transparent",
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "#e69e22";
-                e.currentTarget.style.color = "black";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "transparent";
-                e.currentTarget.style.color = "#e69e22";
-              }}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
             >
               App
             </button>
