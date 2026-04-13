@@ -3,6 +3,7 @@ import Colosseum from "@/components/Colosseum";
 import About from "@/components/About";
 import History from "@/components/History";
 import FightForHonor from "@/components/FightForHonor";
+import { Bibliothica } from "@/components/Bibliothica";
 
 export default function Home() {
   return (
@@ -30,14 +31,8 @@ export default function Home() {
         {/* Section 5: Fight For Honor */}
         <FightForHonor />
 
-        <section
-          id="bibliothica"
-          className="w-full min-h-screen bg-[#0d0c0a] flex items-center justify-center"
-        >
-          <p className="font-display text-white/10 text-sm uppercase tracking-widest">
-            Bibliothica — Coming Soon
-          </p>
-        </section>
+        {/* Section 6: Bibliothica */}
+        <Bibliothica />
       </div>
     </main>
   );
