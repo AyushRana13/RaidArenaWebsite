@@ -1,34 +1,44 @@
 import Hero from "@/components/Hero";
+import Colosseum from "@/components/Colosseum";
 import About from "@/components/About";
 import History from "@/components/History";
 import FightForHonor from "@/components/FightForHonor";
 
 export default function Home() {
   return (
-    <main className="w-full">
-      {/* ── Section 1: Hero ── */}
+    <main className="relative w-full bg-black">
+      {/* ── LAYER 0: The Fixed Background (Mascot) ── */}
       <Hero />
 
-      {/* ── Section 2: What is Raid Arena? ── */}
-      <About />
+      {/* ── LAYER 1: The Scrolling Content Stack ── */}
+      <div className="relative z-10">
+        {/* The "Window" Spacer: 
+            This is an invisible 100vh block. Because it's transparent, 
+            the user sees the fixed Hero through it. As they scroll, this 
+            moves up, dragging the Colosseum up behind it. */}
+        <div className="w-full h-[100svh] pointer-events-none" />
 
-      {/* ── Section 3: History of Prediction Markets ── */}
-      <History />
+        {/* Section 2: The Rising Curtain */}
+        <Colosseum />
 
-      {/* ── Section 4: Fight for Honor ── */}
-      <FightForHonor />
+        {/* Section 3: The Spotlight Teleprompter */}
+        <About />
 
-      {/* ── Section 5: Bibliothica — placeholder ── */}
-      {/* TODO: Implement "Bibliothica" section with Supabase CMS integration */}
-      <section
-        id="bibliothica"
-        aria-label="Bibliothica — coming soon"
-        className="w-full min-h-screen bg-[#0d0c0a] flex items-center justify-center"
-      >
-        <p className="font-display text-white/10 text-sm uppercase tracking-widest">
-          Bibliothica — Coming Soon
-        </p>
-      </section>
+        {/* Section 4: The Timeline */}
+        <History />
+
+        {/* Section 5: Fight For Honor */}
+        <FightForHonor />
+
+        <section
+          id="bibliothica"
+          className="w-full min-h-screen bg-[#0d0c0a] flex items-center justify-center"
+        >
+          <p className="font-display text-white/10 text-sm uppercase tracking-widest">
+            Bibliothica — Coming Soon
+          </p>
+        </section>
+      </div>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cinzel, Inter } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
@@ -39,6 +40,7 @@ export default function RootLayout({
       className={`${cinzel.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-neutral-950 text-white overflow-x-hidden">
+        <Navbar />
         {children}
       </body>
     </html>
