@@ -68,7 +68,7 @@ export default function About() {
     >
       <div
         ref={pinRef}
-        className="w-full h-screen bg-[#918673] flex flex-col items-center justify-center px-6"
+        className="w-full h-screen bg-gradient-to-b from-[#000] to-[#000] flex flex-col items-center justify-center px-6"
       >
         <div className="max-w-4xl mx-auto flex flex-col gap-12">
           <p className="text-2xl md:text-5xl font-display font-bold text-center leading-tight">

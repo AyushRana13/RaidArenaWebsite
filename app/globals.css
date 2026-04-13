@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────
+   Custom Local Fonts
+───────────────────────────────────────── */
+@font-face {
+  font-family: "Ranade";
+  src: url("/font/Ranade-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-ranade: "Ranade";
+}
+
+/* ─────────────────────────────────────────
    Brand Design Tokens
 ───────────────────────────────────────── */
 :root {
@@ -18,9 +33,10 @@
 ───────────────────────────────────────── */
 @theme inline {
   --color-background: var(--color-dark);
-  --color-foreground: #ededed;
+  --color-foreground: var(--color-sand);
   --font-sans: var(--font-inter);
   --font-display: var(--font-cinzel);
+  --font-custom: var(--font-ranade);
 }
 
 /* ─────────────────────────────────────────
@@ -49,6 +65,10 @@ body {
 ───────────────────────────────────────── */
 .font-display {
   font-family: var(--font-cinzel), serif;
+}
+
+.font-custom {
+  font-family: var(--font-ranade);
 }
 
 /* Sand gradient text — reusable across components */
