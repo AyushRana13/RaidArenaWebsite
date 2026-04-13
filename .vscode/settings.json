@@ -1,0 +1,5 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "tailwindcss.validate": false,
+  "stylelint.validate": ["css", "less", "postcss", "scss"]
+}

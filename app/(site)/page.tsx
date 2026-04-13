@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Hero from "@/components/Hero";
 import Colosseum from "@/components/Colosseum";
 import About from "@/components/About";
@@ -31,8 +32,14 @@ export default function Home() {
         {/* Section 5: Fight For Honor */}
         <FightForHonor />
 
-        {/* Section 6: Bibliothica */}
-        <Bibliothica />
+        {/* Section 6: Bibliothica (Wrapped in Suspense to fix tab loading icon) */}
+        <Suspense fallback={
+          <section className="py-20 text-center text-[#8B6914] font-custom animate-pulse">
+            <p>Gathering scrolls from the archives...</p>
+          </section>
+        }>
+          <Bibliothica />
+        </Suspense>
       </div>
     </main>
   );

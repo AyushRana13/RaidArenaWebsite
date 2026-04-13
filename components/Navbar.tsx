@@ -34,6 +34,7 @@ export default function Navbar() {
             width={140}
             height={50}
             priority
+            style={{ width: "auto", height: "auto" }}
             className="object-contain h-auto drop-shadow-lg"
           />
 
