@@ -36,26 +36,31 @@ export default function About() {
 
   useGSAP(
     () => {
-      // The Master Timeline
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: triggerRef.current,
           start: "top top",
-          end: "+=3500",
-          scrub: 1,
-          pin: pinRef.current, // Pin the inner wrapper
+          end: "+=3000",
+          scrub: 1, // Keeps the motion smooth
+          pin: pinRef.current,
           anticipatePin: 1,
+          // ── THE MAGIC FIX: Magnetic Snapping ──
+          snap: {
+            snapTo: "labels", // Snaps to the labels we define below
+            duration: { min: 0.2, max: 0.6 }, // How fast it auto-corrects
+            delay: 0.1, // Waits 0.1s after user stops scrolling before snapping
+            ease: "power1.inOut",
+          },
         },
       });
 
-      // 0. Dim the lights
+      // ── LABEL 1: Paragraph 1 is perfectly clear ──
+      tl.addLabel("p1-clear", 0);
+
+      // Dim the lights
       tl.to(
         pinRef.current,
-        {
-          backgroundColor: "#0d0c0a",
-          duration: 1,
-          ease: "none",
-        },
+        { backgroundColor: "#0d0c0a", duration: 1, ease: "none" },
         0,
       );
 
@@ -72,7 +77,7 @@ export default function About() {
         0,
       );
 
-      // 2. P2: Comes into focus, then flies past
+      // 2. P2: Comes into focus
       tl.to(
         p2Ref.current,
         {
@@ -83,7 +88,13 @@ export default function About() {
           ease: "power1.out",
         },
         0.5,
-      ).to(
+      );
+
+      // ── LABEL 2: Paragraph 2 is perfectly clear ──
+      tl.addLabel("p2-clear", 1.5);
+
+      // P2: Flies past
+      tl.to(
         p2Ref.current,
         {
           scale: 4,
@@ -107,6 +118,9 @@ export default function About() {
         },
         2.5,
       );
+
+      // ── LABEL 3: Paragraph 3 is perfectly clear ──
+      tl.addLabel("p3-clear", 4);
     },
     { scope: triggerRef },
   );
@@ -124,12 +138,8 @@ export default function About() {
   };
 
   return (
-    // ── REACT SAFE BOUNDARY ──
-    // React owns this div. GSAP will never touch it, preventing the insertBefore error.
-    <div className="relative w-full z-10 ">
-      {/* ── GSAP TRIGGER ── */}
+    <div className="relative w-full z-10">
       <div ref={triggerRef} className="relative w-full">
-        {/* ── GSAP PIN TARGET ── */}
         <div
           ref={pinRef}
           className="w-full h-screen bg-[#000] flex flex-col items-center justify-center overflow-hidden relative"
@@ -152,7 +162,7 @@ export default function About() {
           </div>
 
           <div className="relative w-full max-w-5xl px-6 flex items-center justify-center h-full">
-            {/* Paragraph 1 - Initial State: Visible */}
+            {/* Paragraph 1 */}
             <p
               ref={p1Ref}
               className="absolute text-3xl md:text-6xl font-display text-center leading-tight text-white w-full"
@@ -161,7 +171,7 @@ export default function About() {
               {renderHighlightedText(PARAGRAPHS[0])}
             </p>
 
-            {/* Paragraph 2 - Initial State: Scaled down & blurred */}
+            {/* Paragraph 2 */}
             <p
               ref={p2Ref}
               className="absolute text-xl md:text-4xl text-center leading-relaxed font-light text-white/90 w-full"
@@ -175,7 +185,7 @@ export default function About() {
               {renderHighlightedText(PARAGRAPHS[1])}
             </p>
 
-            {/* Paragraph 3 - Initial State: Scaled down & blurred */}
+            {/* Paragraph 3 */}
             <p
               ref={p3Ref}
               className="absolute text-2xl md:text-5xl font-display text-center leading-tight font-medium text-white w-full"

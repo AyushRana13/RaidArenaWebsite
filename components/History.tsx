@@ -1,11 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // ─── Timeline Data ──────────────────────────────────────────────────────────
 
@@ -31,24 +29,24 @@ const TIMELINE: TimelineNode[] = [
     id: "voc-lloyds",
     year: "1602",
     era: "VOC & Lloyd's",
-    title: "Formalized Contracts",
-    body: "The Dutch East India Company introduced formalized prediction contracts on cargo and trade routes. Lloyd's of London turned risk into a tradable market.",
+    title: "Formal Contracts",
+    body: "The Dutch East India Company introduced formalized prediction contracts on cargo and trade routes. Risk became a tradable market.",
     icon: "⚓",
   },
   {
     id: "intrade-iowa",
     year: "1993",
     era: "Intrade & Iowa EMK",
-    title: "Prediction Markets Born",
-    body: "The Iowa Electronic Markets and later Intrade formalized prediction markets for political events, proving that crowds held predictive power beyond any single expert.",
+    title: "Markets Born",
+    body: "The Iowa Electronic Markets formalized prediction markets for political events, proving crowds held predictive power beyond any single expert.",
     icon: "🏆",
   },
   {
     id: "augur-crypto",
     year: "2015",
     era: "Augur & Polymarket",
-    title: "On-Chain Predictions",
-    body: "Augur brought decentralized prediction markets to Ethereum. Polymarket refined the UX. But trust, speed, and cost remained unsolved — until Solana.",
+    title: "On-Chain Era",
+    body: "Augur brought decentralized prediction to Ethereum. Polymarket refined the UX. But trust, speed, and cost remained unsolved — until Solana.",
     icon: "₿",
   },
   {
@@ -58,7 +56,6 @@ const TIMELINE: TimelineNode[] = [
     title: "Honor Enters the Chain",
     body: "Raid Arena merges the gladiatorial spirit of ancient Rome with the immutable ledger of Solana. Compete. Predict. Conquer. The arena never closes.",
     icon: "⚔️",
-    // This is the final node — styled distinctly
   },
 ];
 
@@ -67,215 +64,214 @@ const STOIC_QUOTE = {
   author: "Marcus Aurelius",
 };
 
+// Y offsets mapped to perfectly match the arc of the SVG
+const Y_OFFSETS = [100, 60, 45, 60, 100];
+
 // ─── Component ──────────────────────────────────────────────────────────────
 
 export default function History() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
-  const nodesRef = useRef<(HTMLDivElement | null)[]>([]);
-  const svgLineRef = useRef<SVGPathElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const { contextSafe } = useGSAP();
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      const nodeCount = TIMELINE.length;
+  // ── GSAP Animations ──
 
-      // ── Desktop: Horizontal scrolljack ────────────────────────────────────
-      mm.add("(min-width: 768px)", () => {
-        const totalPanels = nodeCount;
-        const scrollDistance = (totalPanels - 1) * 100; // vw units percentage
+  // Animate the card content when the active index changes
+  useEffect(() => {
+    if (!cardRef.current) return;
 
-        // Pin the outer section and animate strip horizontally
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: `+=${totalPanels * 800}`,
-            scrub: 1.2,
-            pin: true,
-            anticipatePin: 1,
-          },
-        });
+    gsap.fromTo(
+      cardRef.current,
+      { opacity: 0, y: 20, scale: 0.95 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" },
+    );
+  }, [activeIndex]);
 
-        tl.to(stripRef.current, {
-          xPercent: -scrollDistance,
-          ease: "none",
-        });
+  // Animate the glowing orb perfectly to the active dot's coordinates
+  useEffect(() => {
+    if (!glowRef.current) return;
 
-        // Draw SVG line along horizontal scroll
-        if (svgLineRef.current) {
-          const pathLength = svgLineRef.current.getTotalLength();
-          gsap.set(svgLineRef.current, {
-            strokeDasharray: pathLength,
-            strokeDashoffset: pathLength,
-          });
+    // Exact mathematical X position (10% padding on edges, evenly spaced)
+    const xPos = 10 + activeIndex * (80 / (TIMELINE.length - 1));
+    const yPos = Y_OFFSETS[activeIndex];
 
-          tl.to(
-            svgLineRef.current,
-            { strokeDashoffset: 0, ease: "none" },
-            0,
-          );
-        }
+    gsap.to(glowRef.current, {
+      left: `${xPos}%`,
+      top: `${yPos}px`,
+      duration: 0.6,
+      ease: "power3.inOut",
+    });
+  }, [activeIndex]);
 
-        return () => {
-          ScrollTrigger.getAll().forEach((t) => t.kill());
-        };
-      });
+  // ── Handlers ──
 
-      // ── Mobile: Vertical fade-up per node ─────────────────────────────────
-      mm.add("(max-width: 767px)", () => {
-        nodesRef.current.forEach((node) => {
-          if (!node) return;
-          gsap.fromTo(
-            node,
-            { y: 50, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.8,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: node,
-                start: "top 85%",
-                toggleActions: "play none none none",
-              },
-            },
-          );
-        });
+  const handleNext = contextSafe(() => {
+    setActiveIndex((prev) => Math.min(prev + 1, TIMELINE.length - 1));
+  });
 
-        return () => {
-          ScrollTrigger.getAll().forEach((t) => t.kill());
-        };
-      });
-    },
-    { scope: sectionRef },
-  );
+  const handlePrev = contextSafe(() => {
+    setActiveIndex((prev) => Math.max(prev - 1, 0));
+  });
+
+  const handleDotClick = contextSafe((index: number) => {
+    setActiveIndex(index);
+  });
+
+  const activeNode = TIMELINE[activeIndex];
+  const isLast = activeIndex === TIMELINE.length - 1;
 
   return (
     <section
-      ref={sectionRef}
       id="history"
-      className="relative w-full overflow-hidden bg-[#0d0c0a]"
-      aria-label="History of Prediction Markets"
+      className="relative w-full h-screen min-h-[700px] flex flex-col overflow-hidden bg-[#05050A]"
     >
-      {/* ── Top border ── */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/20 to-transparent z-10" />
-
-      {/* ─────────────────────────────────────────────────────────
-          DESKTOP LAYOUT: full-width horizontal scroll strip
-      ───────────────────────────────────────────────────────── */}
-      <div className="hidden md:block h-screen w-full relative">
-        {/* Section label — fixed while pinned */}
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 z-10 text-center pointer-events-none">
-          <p className="font-display text-xs uppercase tracking-[0.4em] text-amber-400/60">
-            The History of Prediction
-          </p>
-        </div>
-
-        {/* ── Horizontal strip container ── */}
-        <div
-          ref={stripRef}
-          className="flex flex-row h-full"
-          style={{ width: `${TIMELINE.length * 100}vw` }}
-        >
-          {/* ── SVG curved connecting line (spans full strip width) ── */}
-          <svg
-            className="absolute top-1/2 left-0 -translate-y-1/2 pointer-events-none z-[1]"
-            width={`${TIMELINE.length * 100}vw`}
-            height="80"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              ref={svgLineRef}
-              d={buildCurvePath(TIMELINE.length)}
-              fill="none"
-              stroke="#CDB082"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              opacity="0.5"
-            />
-          </svg>
-
-          {/* ── Desktop Timeline panels ── */}
-          {TIMELINE.map((node, i) => {
-            const isLast = i === TIMELINE.length - 1;
-            return (
-              <div
-                key={node.id}
-                className="relative flex-shrink-0 w-screen h-full flex flex-col items-center justify-center px-16"
-              >
-                {/* Node dot on the line */}
-                <div
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
-                  style={{ marginTop: isLast ? "-2px" : "-2px" }}
-                >
-                  <div className="w-4 h-4 rounded-full bg-amber-400 ring-4 ring-amber-400/20 shadow-[0_0_16px_rgba(245,158,11,0.5)]" />
-                </div>
-
-                {/* Card — alternates above/below the midline */}
-                <div
-                  className={[
-                    "relative z-20 max-w-sm",
-                    i % 2 === 0 ? "-mt-80" : "mt-80",
-                  ].join(" ")}
-                >
-                  {isLast ? (
-                    <FinalCard node={node} quote={STOIC_QUOTE} />
-                  ) : (
-                    <TimelineCard node={node} />
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+      {/* ── Background Atmosphere ── */}
+      <div className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute top-[20%] left-[10%] w-2 h-2 bg-white rounded-full blur-[2px]" />
+        <div className="absolute top-[60%] left-[80%] w-1.5 h-1.5 bg-blue-400 rounded-full blur-[2px]" />
+        <div className="absolute top-[30%] left-[60%] w-2.5 h-2.5 bg-amber-400 rounded-full blur-[3px]" />
       </div>
 
-      {/* ─────────────────────────────────────────────────────────
-          MOBILE LAYOUT: vertical stacking, no scroll-jack
-      ───────────────────────────────────────────────────────── */}
-      <div className="md:hidden flex flex-col py-20 px-6 gap-0">
-        <div className="text-center mb-16">
-          <p className="font-display text-xs uppercase tracking-[0.4em] text-amber-400/60 mb-4">
-            The History of Prediction
-          </p>
-          <h2 className="font-display text-3xl font-bold text-sand-gradient">
-            Before the Arena
-          </h2>
+      {/* The Horizon Glow */}
+      <div
+        className="absolute bottom-0 inset-x-0 h-[40vh] pointer-events-none transition-colors duration-1000 ease-in-out"
+        style={{
+          background:
+            "radial-gradient(ellipse at bottom, rgba(205, 176, 130, 0.15) 0%, rgba(5, 5, 10, 0) 70%)",
+          filter: `hue-rotate(${activeIndex * 10}deg)`,
+        }}
+      />
+
+      {/* ── Header ── */}
+      <div className="pt-24 pb-8 z-20 text-center pointer-events-none">
+        <h2 className="font-custom text-3xl md:text-5xl font-black text-white uppercase tracking-widest drop-shadow-2xl">
+          Journey Ahead
+        </h2>
+        <p className="text-amber-400/60 font-custom uppercase tracking-[0.3em] text-xs mt-2">
+          The Evolution of Prediction
+        </p>
+      </div>
+
+      {/* ── Center Stage (The Card Display) ── */}
+      <div className="flex-1 flex items-center justify-center px-4 md:px-0 z-20 relative w-full max-w-4xl mx-auto">
+        <button
+          onClick={handlePrev}
+          disabled={activeIndex === 0}
+          className="hidden md:flex absolute left-0 p-3 rounded-full border border-white/10 bg-white/5 text-white/50 hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 transition-all disabled:opacity-20 disabled:hover:border-white/10 disabled:hover:text-white/50 disabled:hover:bg-white/5 disabled:cursor-not-allowed"
+        >
+          <ChevronLeft size={24} />
+        </button>
+
+        <div ref={cardRef} className="w-full max-w-lg">
+          {isLast ? (
+            <FinalCard node={activeNode} quote={STOIC_QUOTE} />
+          ) : (
+            <TimelineCard node={activeNode} />
+          )}
         </div>
 
-        {/* Vertical line container */}
-        <div className="relative">
-          {/* Vertical spine line */}
-          <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-amber-400/40 via-amber-400/20 to-transparent" />
+        <button
+          onClick={handleNext}
+          disabled={activeIndex === TIMELINE.length - 1}
+          className="hidden md:flex absolute right-0 p-3 rounded-full border border-white/10 bg-white/5 text-white/50 hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 transition-all disabled:opacity-20 disabled:hover:border-white/10 disabled:hover:text-white/50 disabled:hover:bg-white/5 disabled:cursor-not-allowed"
+        >
+          <ChevronRight size={24} />
+        </button>
+      </div>
 
+      {/* ── Mobile Navigation Controls ── */}
+      <div className="md:hidden flex justify-center gap-6 z-20 mb-8">
+        <button
+          onClick={handlePrev}
+          disabled={activeIndex === 0}
+          className="p-3 rounded-full border border-white/10 bg-white/5 text-white/50 active:bg-amber-400/20 disabled:opacity-20"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button
+          onClick={handleNext}
+          disabled={activeIndex === TIMELINE.length - 1}
+          className="p-3 rounded-full border border-white/10 bg-white/5 text-white/50 active:bg-amber-400/20 disabled:opacity-20"
+        >
+          <ChevronRight size={24} />
+        </button>
+      </div>
+
+      {/* ── The Cosmic Arc Navigation ── */}
+      <div className="relative h-40 w-full max-w-5xl mx-auto z-20 mt-auto overflow-hidden">
+        {/* SVG Arc Path */}
+        <svg
+          className="absolute bottom-0 w-full h-[150%]"
+          viewBox="0 0 1000 150"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="arcGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(205, 176, 130, 0.2)" />
+              <stop offset="50%" stopColor="rgba(205, 176, 130, 0.6)" />
+              <stop offset="100%" stopColor="rgba(205, 176, 130, 0.2)" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 0 150 Q 500 0 1000 150"
+            fill="none"
+            stroke="url(#arcGlow)"
+            strokeWidth="2"
+          />
+        </svg>
+
+        {/* The Animated Tracking Glow */}
+        {/* Adjusted centering mt-1.5 matches the 6px offset to the center of the 12px dot */}
+        <div
+          ref={glowRef}
+          className="absolute w-24 h-24 pointer-events-none -translate-x-1/2 -translate-y-1/2 mt-1.5"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(245,158,11,0.45) 0%, transparent 60%)",
+            mixBlendMode: "screen",
+          }}
+        />
+
+        {/* The Clickable Waypoints */}
+        <div className="absolute inset-0 w-full h-full">
           {TIMELINE.map((node, i) => {
-            const isLast = i === TIMELINE.length - 1;
-            return (
-              <div
-                key={node.id}
-                ref={(el) => {
-                  nodesRef.current[i] = el;
-                }}
-                className="relative flex gap-6 pb-16 last:pb-0"
-              >
-                {/* Dot */}
-                <div className="relative flex-shrink-0 flex flex-col items-center">
-                  <div className="w-8 h-8 rounded-full bg-neutral-900 border border-amber-400/50 flex items-center justify-center text-base z-10 shadow-[0_0_12px_rgba(245,158,11,0.3)]">
-                    {node.icon}
-                  </div>
-                </div>
+            const isActive = i === activeIndex;
+            const isPast = i < activeIndex;
 
-                {/* Content */}
-                <div className="flex-1">
-                  {isLast ? (
-                    <FinalCard node={node} quote={STOIC_QUOTE} />
-                  ) : (
-                    <TimelineCard node={node} />
-                  )}
-                </div>
-              </div>
+            // Exact identical mathematical positioning for the buttons
+            const xPos = 10 + i * (80 / (TIMELINE.length - 1));
+            const yPos = Y_OFFSETS[i];
+
+            return (
+              <button
+                key={node.id}
+                onClick={() => handleDotClick(i)}
+                className="group absolute flex flex-col items-center focus:outline-none -translate-x-1/2"
+                style={{ left: `${xPos}%`, top: `${yPos}px` }}
+              >
+                {/* Year Label */}
+                <span
+                  className={`absolute -top-8 font-custom text-xs tracking-widest transition-colors duration-300 ${
+                    isActive
+                      ? "text-amber-400 font-bold"
+                      : "text-white/40 group-hover:text-white/80"
+                  }`}
+                >
+                  {node.year}
+                </span>
+
+                {/* Interaction Dot */}
+                <div
+                  className={`w-3 h-3 rounded-full transition-all duration-300 border-2 ${
+                    isActive
+                      ? "bg-amber-400 border-amber-400 shadow-[0_0_15px_#fbbf24] scale-125"
+                      : isPast
+                        ? "bg-amber-400/40 border-amber-400/40"
+                        : "bg-[#05050A] border-white/20 group-hover:border-white/60"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>
@@ -284,26 +280,28 @@ export default function History() {
   );
 }
 
-// ─── Sub-components ──────────────────────────────────────────────────────────
+// ─── Sub-components (Unchanged from original design) ─────────────────────────
 
 function TimelineCard({ node }: { node: TimelineNode }) {
   return (
-    <div className="group p-6 rounded-2xl bg-neutral-900/70 border border-white/[0.06] backdrop-blur-sm hover:border-amber-400/30 transition-colors duration-300">
-      <div className="flex items-center gap-3 mb-4">
-        <span className="text-2xl" aria-hidden="true">
-          {node.icon}
-        </span>
-        <div>
-          <p className="font-display text-amber-400 text-xs uppercase tracking-widest">
-            {node.year}
-          </p>
-          <p className="text-white/40 text-xs mt-0.5">{node.era}</p>
+    <div className="p-8 shadow-2xl">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-neutral-900 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+            {node.icon}
+          </div>
+          <div>
+            <h3 className="font-custom text-xl font-bold text-white tracking-wide">
+              {node.title}
+            </h3>
+            <p className="text-white/40 text-sm">{node.era}</p>
+          </div>
         </div>
+        <span className="font-custom text-xs text-amber-400/80 tracking-widest px-3 py-1.5 bg-amber-400/10 rounded-md">
+          {node.year}
+        </span>
       </div>
-      <h3 className="font-display text-xl font-bold text-white mb-3 leading-tight">
-        {node.title}
-      </h3>
-      <p className="text-white/55 text-sm leading-relaxed font-sans">
+      <p className="text-white/60 text-base leading-relaxed font-sans">
         {node.body}
       </p>
     </div>
@@ -318,82 +316,37 @@ function FinalCard({
   quote: { text: string; author: string };
 }) {
   return (
-    <div className="p-6 rounded-2xl border border-amber-400/30 bg-gradient-to-br from-[#CDB082]/10 via-neutral-900/90 to-neutral-950 shadow-[0_0_40px_rgba(205,176,130,0.12)]">
-      {/* Node header */}
-      <div className="flex items-center gap-3 mb-4">
-        <span className="text-2xl" aria-hidden="true">
-          {node.icon}
-        </span>
-        <div>
-          <p className="font-display text-amber-400 text-xs uppercase tracking-widest">
-            {node.year}
-          </p>
-          <p className="text-amber-400/40 text-xs mt-0.5">{node.era}</p>
+    <div className="p-8 shadow-2xl">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/20 to-transparent border border-amber-400/40 flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+            {node.icon}
+          </div>
+          <div>
+            <h3 className="font-custom text-xl font-black text-sand-gradient tracking-wide">
+              {node.title}
+            </h3>
+            <p className="text-amber-400/50 text-sm">{node.era}</p>
+          </div>
         </div>
+        <span className="font-custom text-xs font-bold text-[#05050A] tracking-widest px-3 py-1.5 bg-amber-400 rounded-sm">
+          {node.year}
+        </span>
       </div>
-      <h3 className="font-display text-xl font-bold text-sand-gradient mb-3 leading-tight">
-        {node.title}
-      </h3>
-      <p className="text-white/65 text-sm leading-relaxed font-sans mb-6">
+      <p className="text-white/80 text-base leading-relaxed font-sans mb-6">
         {node.body}
       </p>
 
-      {/* Divider */}
       <div className="h-px bg-gradient-to-r from-transparent via-amber-400/30 to-transparent mb-6" />
 
-      {/* Stoic quote */}
-      <blockquote className="relative">
-        {/* Decorative quotation mark */}
-        <span
-          className="absolute -top-2 -left-1 font-display text-5xl leading-none text-amber-400/20 select-none"
-          aria-hidden="true"
-        >
-          &ldquo;
-        </span>
-        <p className="font-display text-sm md:text-base text-white/80 leading-relaxed pl-6 italic">
-          {quote.text}
+      <blockquote className="relative pl-6 border-l-2 border-amber-400/30">
+        <p className="font-custom text-sm md:text-base text-white/70 leading-relaxed italic">
+          "{quote.text}"
         </p>
-        <footer className="mt-3 pl-6">
-          <p className="font-display text-xs text-amber-400/70 uppercase tracking-widest">
-            — {quote.author}
-          </p>
+        <footer className="mt-3 text-xs text-amber-400/60 uppercase tracking-widest font-custom">
+          — {quote.author}
         </footer>
       </blockquote>
     </div>
   );
-}
-
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-
-/**
- * Builds a smooth cubic bezier SVG path that curves gently across the full
- * horizontal strip, connecting all node dots. The path uses viewport units
- * so it scales with the window.
- */
-function buildCurvePath(count: number): string {
-  // Each panel is 100vw. We just build a path in a coordinate system where
-  // width = count * 100 and height = 80 (the SVG viewBox height).
-  const mid = 40; // vertical center of the 80px-tall SVG
-
-  // Simple approach: cubic bezier from left to right with gentle amplitude
-  const points: string[] = [];
-  for (let i = 0; i <= count; i++) {
-    const x = (i / count) * 100; // percentage of total width
-    // Sine wave for gentle curve
-    const y = mid + Math.sin((i / (count - 1)) * Math.PI) * 12;
-    points.push(`${x}%,${y}`);
-  }
-
-  // Build as smooth polyline via bezier control points
-  let d = `M 0%,${mid}`;
-  for (let i = 0; i < count; i++) {
-    const x1 = ((i + 0.35) / count) * 100;
-    const x2 = ((i + 0.65) / count) * 100;
-    const xEnd = ((i + 1) / count) * 100;
-    const y1 = mid + Math.sin((i / (count - 1)) * Math.PI) * 12;
-    const y2 = mid + Math.sin(((i + 1) / (count - 1)) * Math.PI) * 12;
-    d += ` C ${x1}%,${y1} ${x2}%,${y2} ${xEnd}%,${y2}`;
-  }
-
-  return d;
 }

@@ -1,1 +1,3 @@
-export default function BibliothicaCard() { return null; }
+export default function BibliothicaCard() {
+  return null;
+}

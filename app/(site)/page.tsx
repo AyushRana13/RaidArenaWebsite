@@ -33,11 +33,13 @@ export default function Home() {
         <FightForHonor />
 
         {/* Section 6: Bibliothica (Wrapped in Suspense to fix tab loading icon) */}
-        <Suspense fallback={
-          <section className="py-20 text-center text-[#8B6914] font-custom animate-pulse">
-            <p>Gathering scrolls from the archives...</p>
-          </section>
-        }>
+        <Suspense
+          fallback={
+            <section className="py-20 text-center text-[#8B6914] font-custom animate-pulse">
+              <p>Gathering scrolls from the archives...</p>
+            </section>
+          }
+        >
           <Bibliothica />
         </Suspense>
       </div>
