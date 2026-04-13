@@ -8,7 +8,7 @@ import { Bibliothica } from "@/components/Bibliothica";
 
 export default function Home() {
   return (
-    <main className="relative w-full bg-black">
+    <main id="home" className="relative w-full bg-black">
       {/* ── LAYER 0: The Fixed Background (Mascot) ── */}
       <Hero />
 
@@ -29,7 +29,6 @@ export default function Home() {
         {/* Section 4: The Timeline */}
         <History />
 
-        {/* Section 5: Fight For Honor */}
         <FightForHonor />
 
         {/* Section 6: Bibliothica (Wrapped in Suspense to fix tab loading icon) */}

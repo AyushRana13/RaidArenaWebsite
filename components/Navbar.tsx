@@ -1,81 +1,305 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { gsap } from "gsap";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
+  const navRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const appBtnRef = useRef<HTMLButtonElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const menuItemsRef = useRef<HTMLDivElement>(null);
+
+  // ── Mount entrance animation ──
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    setHasMounted(true);
+
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    tl.fromTo(
+      pillRef.current,
+      { y: -80, opacity: 0, scale: 0.85 },
+      { y: 0, opacity: 1, scale: 1, duration: 1.0, delay: 0.3 },
+    );
+
+    tl.fromTo(
+      logoRef.current,
+      { opacity: 0, x: -20 },
+      { opacity: 1, x: 0, duration: 0.6 },
+      "-=0.4",
+    );
+
+    tl.fromTo(
+      appBtnRef.current,
+      { opacity: 0, scale: 0.8 },
+      { opacity: 1, scale: 1, duration: 0.5 },
+      "-=0.3",
+    );
+
+    tl.fromTo(
+      hamburgerRef.current,
+      { opacity: 0, x: 20 },
+      { opacity: 1, x: 0, duration: 0.5 },
+      "-=0.3",
+    );
+
+    return () => {
+      tl.kill();
     };
-    window.addEventListener("scroll", handleScroll);
+  }, []);
+
+  // ── Scroll detection for morph effect ──
+  useEffect(() => {
+    let ticking = false;
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 40);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // ── Scroll morph animation ──
+  useEffect(() => {
+    if (!pillRef.current) return;
+
+    if (isScrolled) {
+      gsap.to(pillRef.current, {
+        paddingTop: 6,
+        paddingBottom: 6,
+        duration: 0.5,
+        ease: "power2.out",
+      });
+    } else {
+      gsap.to(pillRef.current, {
+        paddingTop: 12,
+        paddingBottom: 12,
+        duration: 0.5,
+        ease: "power2.out",
+      });
+    }
+  }, [isScrolled]);
+
+  // ── Animated border glow pulse ──
+  useEffect(() => {
+    if (!glowRef.current) return;
+
+    const glowAnim = gsap.to(glowRef.current, {
+      opacity: 0.6,
+      duration: 2,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+    });
+
+    return () => {
+      glowAnim.kill();
+    };
+  }, []);
+
+  // ── Menu overlay animation ──
+  const toggleMenu = useCallback(() => {
+    if (!menuOpen) {
+      setMenuOpen(true);
+      // Animate in after state update
+      requestAnimationFrame(() => {
+        if (overlayRef.current && menuItemsRef.current) {
+          gsap.fromTo(
+            overlayRef.current,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.4, ease: "power2.out" },
+          );
+          gsap.fromTo(
+            menuItemsRef.current?.children ?? [],
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.08,
+              ease: "power3.out",
+              delay: 0.15,
+            },
+          );
+        }
+      });
+    } else {
+      // Animate out, then close
+      if (overlayRef.current) {
+        gsap.to(overlayRef.current, {
+          opacity: 0,
+          duration: 0.3,
+          ease: "power2.in",
+          onComplete: () => setMenuOpen(false),
+        });
+      } else {
+        setMenuOpen(false);
+      }
+    }
+  }, [menuOpen]);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 py-4">
-      <div
-        className={`w-full max-w-6xl rounded-full border border-white/20 transition-all duration-300 ${
-          isScrolled
-            ? "bg-neutral-900/80 backdrop-blur-md"
-            : "bg-neutral-950/60 backdrop-blur-md"
-        }`}
+    <>
+      {/* ── Main Navbar ── */}
+      <header
+        ref={navRef}
+        className="fixed top-0 left-0 right-0 z-[100] flex justify-center px-4 sm:px-6"
+        style={{
+          paddingTop: isScrolled ? 12 : 24,
+          transition: "padding 0.5s cubic-bezier(0.4,0,0.2,1)",
+        }}
       >
-        <div className="w-full flex items-center justify-between px-8 py-4">
-          {/* Logo */}
-          <Image
-            src="/logo.png"
-            alt="Raid Arena Logo"
-            width={140}
-            height={50}
-            priority
-            style={{ width: "auto", height: "auto" }}
-            className="object-contain h-auto drop-shadow-lg"
-          />
+        <div
+          ref={pillRef}
+          className="navbar-pill"
+          style={{
+            opacity: hasMounted ? undefined : 0,
+          }}
+        >
+          {/* Animated border glow overlay */}
+          <div ref={glowRef} className="navbar-glow" aria-hidden="true" />
 
-          {/* Center Navigation Links - Desktop */}
-          <nav className="hidden md:flex gap-8"></nav>
+          <div className="navbar-inner">
+            {/* Logo */}
+            <div ref={logoRef} className="navbar-logo">
+              <Image
+                src="/logo.png"
+                alt="Raid Arena Logo"
+                width={100}
+                height={34}
+                priority
+                className="object-contain h-auto drop-shadow-lg navbar-logo-img"
+              />
+            </div>
 
-          {/* Right Side - App Button & Hamburger */}
-          <div className="flex items-center gap-5">
-            {/* App Button */}
-            <button
-              className="px-8 font-custom py-2 rounded-md font-medium transition-all duration-200"
-              style={{
-                borderWidth: "1px",
-                borderColor: "#e69e22",
-                color: isHovered ? "black" : "#e69e22",
-                backgroundColor: isHovered ? "#e69e22" : "transparent",
-              }}
-              onMouseEnter={() => setIsHovered(true)}
-              onMouseLeave={() => setIsHovered(false)}
-            >
-              App
-            </button>
+            {/* Right side controls */}
+            <div className="navbar-controls">
+              {/* App CTA Button */}
+              <button
+                ref={appBtnRef}
+                className="navbar-app-btn"
+                aria-label="Open App"
+              >
+                <span className="navbar-app-btn-glow" aria-hidden="true" />
+                <span className="navbar-app-btn-text">App</span>
+              </button>
 
-            {/* Hamburger Menu - Right */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 hover:bg-white/10 rounded-lg transition-colors"
-              style={{ color: "#ffdea4" }}
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+              {/* Animated Hamburger */}
+              <button
+                ref={hamburgerRef}
+                className={`navbar-hamburger ${menuOpen ? "is-open" : ""}`}
+                onClick={toggleMenu}
+                aria-label="Toggle menu"
+                aria-expanded={menuOpen}
+              >
+                <span className="hamburger-bar hamburger-bar--top" />
+                <span className="hamburger-bar hamburger-bar--mid" />
+                <span className="hamburger-bar hamburger-bar--bot" />
+              </button>
+            </div>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Dropdown Menu */}
-        {isOpen && (
-          <div className="md:hidden border-t border-white/20 pt-4 pb-4 px-8 rounded-b-full">
-            <nav className="flex flex-col gap-4"></nav>
+      {/* ── Full-screen Menu Overlay ── */}
+      {menuOpen && (
+        <div ref={overlayRef} className="navbar-overlay" style={{ opacity: 0 }}>
+          <div ref={menuItemsRef} className="navbar-overlay-content">
+            <a
+              href="#home"
+              className="navbar-overlay-link"
+              onClick={toggleMenu}
+            >
+              Home
+            </a>
+            <a
+              href="#about"
+              className="navbar-overlay-link"
+              onClick={toggleMenu}
+            >
+              About
+            </a>
+            <a
+              href="#history"
+              className="navbar-overlay-link"
+              onClick={toggleMenu}
+            >
+              Timeline
+            </a>
+            <a
+              href="#fight-for-honor"
+              className="navbar-overlay-link"
+              onClick={toggleMenu}
+            >
+              Fight for Honor
+            </a>
+            <a
+              href="#bibliothica"
+              className="navbar-overlay-link"
+              onClick={toggleMenu}
+            >
+              Bibliothica
+            </a>
+            <button className="navbar-overlay-cta" onClick={toggleMenu}>
+              Launch App
+            </button>
+
+            {/* Social Icons Row */}
+            <div className="navbar-overlay-socials">
+              <a
+                href="#"
+                className="navbar-overlay-social-btn"
+                aria-label="Telegram"
+                onClick={toggleMenu}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </a>
+              <a
+                href="#"
+                className="navbar-overlay-social-btn"
+                aria-label="X (Twitter)"
+                onClick={toggleMenu}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                  <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                </svg>
+              </a>
+            </div>
           </div>
-        )}
-      </div>
-    </header>
+        </div>
+      )}
+    </>
   );
 }
