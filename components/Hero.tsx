@@ -40,19 +40,14 @@ export default function Hero() {
         // Subtly push the mascot opposite the mouse
         imgRef.current.style.transform = `translate3d(${x * -15}px, ${y * -15}px, 0)`;
       }
-      if (textRef.current) {
-        // Aggressively float the text towards the mouse
-        textRef.current.style.transform = `translateX(-50%) translate3d(${x * 25}px, ${y * 25}px, 0)`;
-      }
+
     };
 
     const handleMouseLeave = () => {
       if (imgRef.current) {
         imgRef.current.style.transform = `translate3d(0, 0, 0)`;
       }
-      if (textRef.current) {
-        textRef.current.style.transform = `translateX(-50%) translate3d(0, 0, 0)`;
-      }
+
     };
 
     window.addEventListener("mousemove", handleMouseMove);
@@ -99,28 +94,28 @@ export default function Hero() {
             className="scale-[0.85] md:scale-[1.6]  md:translate-y-[20%] object-contain object-top select-none pointer-events-none"
             priority
           />
+        </div>
 
-          {/* ── THE LOCKED TEXT ── */}
+        {/* ── THE LOCKED TEXT ── */}
+        <div
+          ref={textRef}
+          className="absolute top-[30%] md:top-[35%] left-1/2 w-full flex flex-col items-center text-center pointer-events-none z-10 transition-transform duration-100 ease-out"
+          style={{ transform: "translateX(-50%)" }}
+        >
+          {/* Slight dark cinematic backing behind the text to separate it from the mascot */}
           <div
-            ref={textRef}
-            className="absolute top-[30%] md:top-[35%] left-1/2 w-full flex flex-col items-center text-center pointer-events-none z-10 transition-transform duration-100 ease-out"
-            style={{ transform: "translateX(-50%)" }}
-          >
-            {/* Slight dark cinematic backing behind the text to separate it from the mascot */}
-            <div
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.55)_0%,transparent_60%)] z-0"
-              style={{ transform: "scale(1.9)" }}
-            />
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.55)_0%,transparent_60%)] z-0"
+            style={{ transform: "scale(1.9)" }}
+          />
 
-            <h1 className="animate-hero-text flex flex-col gap-2 font-custom items-center pointer-events-auto relative z-10 cursor-default">
-              <span className="font-custom hero-primary-text whitespace-nowrap text-[clamp(1.4rem,6.8vw,5.2rem)] font-black uppercase tracking-tight leading-[0.9] mt-2 inline-block">
-                Competition Markets
-              </span>
-              <span className="font-custom hero-secondary-text text-[clamp(1.5rem,6vw,3.5rem)] font-black uppercase tracking-wide leading-[1.1] inline-block">
-                On Solana
-              </span>
-            </h1>
-          </div>
+          <h1 className="animate-hero-text flex flex-col gap-2 font-custom items-center pointer-events-auto relative z-10 cursor-default">
+            <span className="font-custom hero-primary-text whitespace-nowrap text-[clamp(1.4rem,6.8vw,5.2rem)] font-black uppercase tracking-tight leading-[0.9] mt-2 inline-block">
+              Competition Markets
+            </span>
+            <span className="font-custom hero-secondary-text text-[clamp(1.5rem,6vw,3.5rem)] font-black uppercase tracking-wide leading-[1.1] inline-block">
+              On Solana
+            </span>
+          </h1>
         </div>
       </div>
 

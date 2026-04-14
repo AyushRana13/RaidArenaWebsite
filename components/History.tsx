@@ -3,7 +3,12 @@
 import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 // ─── Timeline Data ──────────────────────────────────────────────────────────
 
@@ -64,18 +69,39 @@ const STOIC_QUOTE = {
   author: "Marcus Aurelius",
 };
 
-// Y offsets mapped to perfectly match the arc of the SVG
-const Y_OFFSETS = [100, 60, 45, 60, 100];
+// X offsets mapped to perfectly match the vertical arc of the SVG
+const X_OFFSETS = [76, 44, 33, 44, 76];
 
 // ─── Component ──────────────────────────────────────────────────────────────
 
 export default function History() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const wrapperRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const { contextSafe } = useGSAP();
 
   // ── GSAP Animations ──
+
+  // Scroll pinning to advance timeline
+  useGSAP(
+    () => {
+      if (!wrapperRef.current) return;
+      ScrollTrigger.create({
+        trigger: wrapperRef.current,
+        start: "top top",
+        end: "+=4000", // Stuck for 4000px of scrolling
+        pin: true,
+        scrub: 1,
+        onUpdate: (self) => {
+          let newIndex = Math.floor(self.progress * TIMELINE.length);
+          if (newIndex >= TIMELINE.length) newIndex = TIMELINE.length - 1;
+          setActiveIndex(newIndex);
+        }
+      });
+    },
+    { scope: wrapperRef }
+  );
 
   // Animate the card content when the active index changes
   useEffect(() => {
@@ -92,13 +118,13 @@ export default function History() {
   useEffect(() => {
     if (!glowRef.current) return;
 
-    // Exact mathematical X position (10% padding on edges, evenly spaced)
-    const xPos = 10 + activeIndex * (80 / (TIMELINE.length - 1));
-    const yPos = Y_OFFSETS[activeIndex];
+    // Exact mathematical positioning
+    const yPos = 10 + activeIndex * (80 / (TIMELINE.length - 1));
+    const xPos = X_OFFSETS[activeIndex];
 
     gsap.to(glowRef.current, {
+      top: `${yPos}%`,
       left: `${xPos}%`,
-      top: `${yPos}px`,
       duration: 0.6,
       ease: "power3.inOut",
     });
@@ -124,6 +150,7 @@ export default function History() {
   return (
     <section
       id="history"
+      ref={wrapperRef}
       className="relative w-full h-screen min-h-[700px] flex flex-col overflow-hidden bg-[#05050A]"
     >
       {/* ── Background Atmosphere ── */}
@@ -144,88 +171,71 @@ export default function History() {
       />
 
       {/* ── Header ── */}
-      <div className="pt-24 pb-8 z-20 text-center pointer-events-none">
-        <h2 className="font-custom text-3xl md:text-5xl font-black text-white uppercase tracking-widest drop-shadow-2xl">
-          Journey Ahead
+      <div className="absolute top-24 left-6 md:left-[10%] z-20 text-left pointer-events-none">
+        <h2 className="font-custom text-3xl md:text-6xl font-black uppercase tracking-widest drop-shadow-2xl text-[#ffdea4]">
+          Timeline
         </h2>
-        <p className="text-amber-400/60 font-custom uppercase tracking-[0.3em] text-xs mt-2">
+        <p className="text-amber-400/60 font-custom uppercase tracking-[0.3em] text-xs md:text-sm mt-2">
           The Evolution of Prediction
         </p>
       </div>
 
       {/* ── Center Stage (The Card Display) ── */}
-      <div className="flex-1 flex items-center justify-center px-4 md:px-0 z-20 relative w-full max-w-4xl mx-auto">
-        <button
-          onClick={handlePrev}
-          disabled={activeIndex === 0}
-          className="hidden md:flex absolute left-0 p-3 rounded-full border border-white/10 bg-white/5 text-white/50 hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 transition-all disabled:opacity-20 disabled:hover:border-white/10 disabled:hover:text-white/50 disabled:hover:bg-white/5 disabled:cursor-not-allowed"
-        >
-          <ChevronLeft size={24} />
-        </button>
-
-        <div ref={cardRef} className="w-full max-w-lg">
+      <div className="absolute top-[35%] md:top-[38%] left-6 md:left-[10%] z-20 w-full max-w-[85%] md:max-w-lg xl:max-w-xl">
+        <div ref={cardRef} className="w-full mb-8">
           {isLast ? (
             <FinalCard node={activeNode} quote={STOIC_QUOTE} />
           ) : (
             <TimelineCard node={activeNode} />
           )}
         </div>
-
-        <button
-          onClick={handleNext}
-          disabled={activeIndex === TIMELINE.length - 1}
-          className="hidden md:flex absolute right-0 p-3 rounded-full border border-white/10 bg-white/5 text-white/50 hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 transition-all disabled:opacity-20 disabled:hover:border-white/10 disabled:hover:text-white/50 disabled:hover:bg-white/5 disabled:cursor-not-allowed"
-        >
-          <ChevronRight size={24} />
-        </button>
-      </div>
-
-      {/* ── Mobile Navigation Controls ── */}
-      <div className="md:hidden flex justify-center gap-6 z-20 mb-8">
-        <button
-          onClick={handlePrev}
-          disabled={activeIndex === 0}
-          className="p-3 rounded-full border border-white/10 bg-white/5 text-white/50 active:bg-amber-400/20 disabled:opacity-20"
-        >
-          <ChevronLeft size={24} />
-        </button>
-        <button
-          onClick={handleNext}
-          disabled={activeIndex === TIMELINE.length - 1}
-          className="p-3 rounded-full border border-white/10 bg-white/5 text-white/50 active:bg-amber-400/20 disabled:opacity-20"
-        >
-          <ChevronRight size={24} />
-        </button>
+        
+        {/* Navigation Controls */}
+        <div className="flex items-center gap-6 z-20">
+          <button
+            onClick={handlePrev}
+            disabled={activeIndex === 0}
+            className="p-3 rounded-full border border-white/10 bg-white/5 text-white/50 hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 transition-all disabled:opacity-20 disabled:hover:border-white/10 disabled:hover:text-white/50 disabled:hover:bg-white/5 disabled:cursor-not-allowed"
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <button
+            onClick={handleNext}
+            disabled={activeIndex === TIMELINE.length - 1}
+            className="p-3 rounded-full border border-white/10 bg-white/5 text-white/50 hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 transition-all disabled:opacity-20 disabled:hover:border-white/10 disabled:hover:text-white/50 disabled:hover:bg-white/5 disabled:cursor-not-allowed"
+          >
+            <ChevronRight size={24} />
+          </button>
+        </div>
       </div>
 
       {/* ── The Cosmic Arc Navigation ── */}
-      <div className="relative h-40 w-full max-w-5xl mx-auto z-20 mt-auto overflow-hidden">
-        {/* SVG Arc Path */}
+      <div className="absolute top-0 right-0 md:right-8 h-full w-24 md:w-32 z-20 pointer-events-none overflow-visible">
+        {/* SVG Arc Path Vertical */}
         <svg
-          className="absolute bottom-0 w-full h-[150%]"
-          viewBox="0 0 1000 150"
+          className="absolute inset-y-0 right-0 w-full h-[120%] -translate-y-[10%]"
+          viewBox="0 0 150 1000"
           preserveAspectRatio="none"
         >
           <defs>
-            <linearGradient id="arcGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="arcGlow" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="rgba(205, 176, 130, 0.2)" />
               <stop offset="50%" stopColor="rgba(205, 176, 130, 0.6)" />
               <stop offset="100%" stopColor="rgba(205, 176, 130, 0.2)" />
             </linearGradient>
           </defs>
           <path
-            d="M 0 150 Q 500 0 1000 150"
+            d="M 150 0 Q -50 500 150 1000"
             fill="none"
             stroke="url(#arcGlow)"
-            strokeWidth="2"
+            strokeWidth="3"
           />
         </svg>
 
         {/* The Animated Tracking Glow */}
-        {/* Adjusted centering mt-1.5 matches the 6px offset to the center of the 12px dot */}
         <div
           ref={glowRef}
-          className="absolute w-24 h-24 pointer-events-none -translate-x-1/2 -translate-y-1/2 mt-1.5"
+          className="absolute w-24 h-24 pointer-events-none -translate-x-1/2 -translate-y-1/2"
           style={{
             background:
               "radial-gradient(circle, rgba(245,158,11,0.45) 0%, transparent 60%)",
@@ -234,28 +244,28 @@ export default function History() {
         />
 
         {/* The Clickable Waypoints */}
-        <div className="absolute inset-0 w-full h-full">
+        <div className="absolute inset-0 w-full h-full pointer-events-auto mt-2">
           {TIMELINE.map((node, i) => {
             const isActive = i === activeIndex;
             const isPast = i < activeIndex;
 
-            // Exact identical mathematical positioning for the buttons
-            const xPos = 10 + i * (80 / (TIMELINE.length - 1));
-            const yPos = Y_OFFSETS[i];
+            // Mathematical positioning for the vertical curve
+            const yPos = 10 + i * (80 / (TIMELINE.length - 1));
+            const xPos = X_OFFSETS[i];
 
             return (
               <button
                 key={node.id}
                 onClick={() => handleDotClick(i)}
-                className="group absolute flex flex-col items-center focus:outline-none -translate-x-1/2"
-                style={{ left: `${xPos}%`, top: `${yPos}px` }}
+                className="group absolute flex items-center focus:outline-none -translate-y-1/2 -translate-x-1/2"
+                style={{ top: `${yPos}%`, left: `${xPos}%` }}
               >
                 {/* Year Label */}
                 <span
-                  className={`absolute -top-8 font-custom text-xs tracking-widest transition-colors duration-300 ${
+                  className={`absolute right-6 font-custom text-xs tracking-widest transition-all duration-300 transform whitespace-nowrap ${
                     isActive
-                      ? "text-amber-400 font-bold"
-                      : "text-white/40 group-hover:text-white/80"
+                      ? "text-amber-400 font-bold scale-[1.35] -translate-x-2"
+                      : "text-white/40 group-hover:text-white/80 scale-100"
                   }`}
                 >
                   {node.year}

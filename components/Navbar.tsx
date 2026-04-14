@@ -194,6 +194,7 @@ export default function Navbar() {
                 ref={appBtnRef}
                 className="navbar-app-btn"
                 aria-label="Open App"
+                onClick={() => window.open('https://app.raidarena.fun', '_blank')}
               >
                 <span className="navbar-app-btn-glow" aria-hidden="true" />
                 <span className="navbar-app-btn-text">App</span>
@@ -255,17 +256,18 @@ export default function Navbar() {
             >
               Bibliotheca
             </a>
-            <button className="navbar-overlay-cta" onClick={toggleMenu}>
+            <button className="navbar-overlay-cta" onClick={() => { toggleMenu(); window.open('https://app.raidarena.fun', '_blank'); }}>
               Launch App
             </button>
 
             {/* Social Icons Row */}
             <div className="navbar-overlay-socials">
               <a
-                href="#"
+                href="https://t.me/RaidArenaFun"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="navbar-overlay-social-btn"
                 aria-label="Telegram"
-                onClick={toggleMenu}
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -280,10 +282,11 @@ export default function Navbar() {
                 </svg>
               </a>
               <a
-                href="#"
+                href="https://x.com/RaidArenaFun"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="navbar-overlay-social-btn"
                 aria-label="X (Twitter)"
-                onClick={toggleMenu}
               >
                 <svg
                   viewBox="0 0 24 24"
