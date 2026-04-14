@@ -138,7 +138,7 @@ export default function About() {
   };
 
   return (
-    <div className="relative w-full z-10">
+    <div id="about" className="relative w-full z-10 font-custom">
       <div ref={triggerRef} className="relative w-full">
         <div
           ref={pinRef}
@@ -165,7 +165,7 @@ export default function About() {
             {/* Paragraph 1 */}
             <p
               ref={p1Ref}
-              className="absolute text-3xl md:text-6xl font-display text-center leading-tight text-white w-full"
+              className="absolute text-3xl md:text-6xl font-custom text-center leading-tight text-white w-full"
               style={{ willChange: "transform, opacity, filter" }}
             >
               {renderHighlightedText(PARAGRAPHS[0])}
@@ -174,7 +174,7 @@ export default function About() {
             {/* Paragraph 2 */}
             <p
               ref={p2Ref}
-              className="absolute text-xl md:text-4xl text-center leading-relaxed font-light text-white/90 w-full"
+              className="absolute text-xl md:text-4xl text-center leading-relaxed font-light text-white/90 w-full font-custom"
               style={{
                 opacity: 0,
                 scale: 0.3,
@@ -188,7 +188,7 @@ export default function About() {
             {/* Paragraph 3 */}
             <p
               ref={p3Ref}
-              className="absolute text-2xl md:text-5xl font-display text-center leading-tight font-medium text-white w-full"
+              className="absolute text-2xl md:text-5xl font-custom text-center leading-tight font-medium text-white w-full"
               style={{
                 opacity: 0,
                 scale: 0.3,

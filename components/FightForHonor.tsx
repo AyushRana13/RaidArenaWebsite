@@ -173,8 +173,8 @@ export default function FightForHonor() {
           The Arena Awaits
         </p>
         <div className="framer-1pi7hq9" style={{ transform: "none" }}>
-          <p dir="auto" className="framer-text font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white px-2">
-            Where are you <span className="framer-text italic text-sand-gradient">in</span> your journey?
+          <p dir="auto" className="framer-text font-custom text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-sand-gradient uppercase tracking-widest px-2 drop-shadow-2xl">
+            Fight For Honor
           </p>
         </div>
       </div>
@@ -182,58 +182,61 @@ export default function FightForHonor() {
       {/* Cards group */}
       <div
         data-cards
-        className="framer-19s838x absolute top-[58%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col md:flex-row items-center justify-center w-[90vw] h-[160px] sm:h-[180px] md:h-auto md:w-[700px] lg:w-[900px] xl:w-[1020px]"
+        className="framer-19s838x absolute top-[58%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col md:flex-row items-center justify-center w-[85vw] h-[140px] sm:h-[160px] md:h-auto md:w-[500px] lg:w-[700px] xl:w-[800px]"
         style={{ transformStyle: "preserve-3d" }}
       >
 
         {/* CARD 1 */}
-        <div data-card className="absolute inset-0 md:relative md:flex-1 h-full min-h-[160px] sm:min-h-[180px] md:min-h-[450px]" style={{ willChange: "transform", transformStyle: "preserve-3d" }}>
+        <div data-card className="absolute inset-0 md:relative md:flex-1 h-full min-h-[140px] sm:min-h-[160px] md:min-h-[350px]" style={{ willChange: "transform", transformStyle: "preserve-3d" }}>
           <div data-front className="absolute inset-0 overflow-hidden" style={{ willChange: "auto", backfaceVisibility: "hidden" }}>
             <div className="absolute inset-0" style={{ backgroundImage: `url('${FRAMER_IMAGE}')`, backgroundSize: "300% 100%", backgroundPosition: "0% center" }} />
           </div>
           <div data-back className="absolute inset-0 flex flex-col justify-end p-2 sm:p-4 md:p-8 opacity-0" style={{ background: "#FFDEA4", borderRadius: "12px", boxShadow: "rgba(255, 255, 255, 0.25) 0px 2px 2px 0px inset", transform: "rotateY(180deg)", backfaceVisibility: "hidden" }}>
             <div className="absolute inset-0 opacity-5 rounded-[inherit]" style={{ backgroundImage: NOISE_IMAGE, backgroundRepeat: "repeat", backgroundPosition: "left top", backgroundSize: "256px" }}></div>
-            <div className="relative z-10 flex flex-col text-left">
-              <div className="mb-1 sm:mb-2 md:mb-4 text-sm sm:text-2xl md:text-4xl text-[#652500]">📈</div>
-              <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#652500] leading-tight">Going</p>
-              <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#652500] leading-tight mb-0.5 sm:mb-2 md:mb-3">Zero to One</p>
-              <p className="text-[#652500]/70 text-[6px] sm:text-[10px] md:text-base leading-relaxed font-sans">If you&apos;re navigating a new business unit, or a new venture entirely, or breaking into a new market</p>
+            <div className="absolute inset-0 border-4 border-double border-[#652500]/30 rounded-xl m-2 pointer-events-none" />
+            <div className="relative z-10 flex flex-col text-left px-2 mb-2">
+              <div className="mb-1 sm:mb-2 md:mb-4 text-sm sm:text-2xl md:text-4xl text-[#652500] drop-shadow-md">🏛️</div>
+              <p className="font-display text-xs sm:text-xl md:text-2xl lg:text-3xl font-black uppercase text-[#652500] leading-tight tracking-wider">Going</p>
+              <p className="font-display text-xs sm:text-xl md:text-2xl lg:text-3xl font-black uppercase text-[#652500] leading-tight mb-0.5 sm:mb-2 md:mb-3 tracking-wider">Zero to One</p>
+              <p className="text-[#652500]/80 text-[6px] sm:text-[10px] md:text-sm leading-relaxed font-display font-medium">If you&apos;re navigating a new business unit, or a new venture entirely, or breaking into a new market</p>
             </div>
-            <div className="mt-1 sm:mt-4 md:mt-6 w-4 sm:w-8 md:w-12 h-[1px] md:h-0.5 bg-black/20 rounded-full relative z-10" />
+            <div className="mt-1 sm:mt-4 md:mt-6 w-4 sm:w-8 md:w-12 h-[1px] md:h-0.5 bg-black/20 rounded-full relative z-10 mx-2" />
           </div>
         </div>
 
         {/* CARD 2 */}
-        <div data-card className="absolute inset-0 md:relative md:flex-1 h-full min-h-[280px] sm:min-h-[400px] md:min-h-[450px]" style={{ willChange: "transform", transformStyle: "preserve-3d" }}>
+        <div data-card className="absolute inset-0 md:relative md:flex-1 h-full min-h-[240px] sm:min-h-[350px] md:min-h-[350px]" style={{ willChange: "transform", transformStyle: "preserve-3d" }}>
           <div data-front className="absolute inset-0 overflow-hidden" style={{ willChange: "auto", backfaceVisibility: "hidden" }}>
             <div className="absolute inset-0" style={{ backgroundImage: `url('${FRAMER_IMAGE}')`, backgroundSize: "300% 100%", backgroundPosition: "50% center" }} />
           </div>
           <div data-back className="absolute inset-0 flex flex-col justify-end p-2 sm:p-4 md:p-8 opacity-0" style={{ background: "#E69E22", borderRadius: "12px", boxShadow: "rgba(255, 255, 255, 0.25) 0px 2px 2px 0px inset", transform: "rotateY(180deg)", backfaceVisibility: "hidden" }}>
             <div className="absolute inset-0 opacity-5 rounded-[inherit]" style={{ backgroundImage: NOISE_IMAGE, backgroundRepeat: "repeat", backgroundPosition: "left top", backgroundSize: "256px" }}></div>
-            <div className="relative z-10 flex flex-col text-left">
-              <div className="mb-1 sm:mb-2 md:mb-4 text-sm sm:text-2xl md:text-4xl text-[#652500]">⚙️</div>
-              <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#652500] leading-tight">Scaling from</p>
-              <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#652500] leading-tight mb-0.5 sm:mb-2 md:mb-3">One to N</p>
-              <p className="text-[#652500]/70 text-[6px] sm:text-[10px] md:text-base leading-relaxed font-sans">If you&apos;ve achieved Product/ Service Market Fit, and are looking to scale your business to new heights</p>
+            <div className="absolute inset-0 border-4 border-double border-[#652500]/30 rounded-xl m-2 pointer-events-none" />
+            <div className="relative z-10 flex flex-col text-left px-2 mb-2">
+              <div className="mb-1 sm:mb-2 md:mb-4 text-sm sm:text-2xl md:text-4xl text-[#652500] drop-shadow-md">⚔️</div>
+              <p className="font-display text-xs sm:text-xl md:text-2xl lg:text-3xl font-black uppercase text-[#652500] leading-tight tracking-wider">Scaling from</p>
+              <p className="font-display text-xs sm:text-xl md:text-2xl lg:text-3xl font-black uppercase text-[#652500] leading-tight mb-0.5 sm:mb-2 md:mb-3 tracking-wider">One to N</p>
+              <p className="text-[#652500]/80 text-[6px] sm:text-[10px] md:text-sm leading-relaxed font-display font-medium">If you&apos;ve achieved Product/ Service Market Fit, and are looking to scale your business to new heights</p>
             </div>
-            <div className="mt-1 sm:mt-4 md:mt-6 w-4 sm:w-8 md:w-12 h-[1px] md:h-0.5 bg-[#652500]/20 rounded-full relative z-10" />
+            <div className="mt-1 sm:mt-4 md:mt-6 w-4 sm:w-8 md:w-12 h-[1px] md:h-0.5 bg-[#652500]/20 rounded-full relative z-10 mx-2" />
           </div>
         </div>
 
         {/* CARD 3 */}
-        <div data-card className="absolute inset-0 md:relative md:flex-1 h-full min-h-[280px] sm:min-h-[400px] md:min-h-[450px]" style={{ willChange: "transform", transformStyle: "preserve-3d" }}>
+        <div data-card className="absolute inset-0 md:relative md:flex-1 h-full min-h-[240px] sm:min-h-[350px] md:min-h-[350px]" style={{ willChange: "transform", transformStyle: "preserve-3d" }}>
           <div data-front className="absolute inset-0 overflow-hidden" style={{ willChange: "auto", backfaceVisibility: "hidden" }}>
             <div className="absolute inset-0" style={{ backgroundImage: `url('${FRAMER_IMAGE}')`, backgroundSize: "300% 100%", backgroundPosition: "100% center" }} />
           </div>
           <div data-back className="absolute inset-0 flex flex-col justify-end p-2 sm:p-4 md:p-8 opacity-0" style={{ background: "#652500", borderRadius: "12px", boxShadow: "rgba(255, 255, 255, 0.25) 0px 2px 2px 0px inset", transform: "rotateY(180deg)", backfaceVisibility: "hidden" }}>
             <div className="absolute inset-0 opacity-5 rounded-[inherit]" style={{ backgroundImage: NOISE_IMAGE, backgroundRepeat: "repeat", backgroundPosition: "left top", backgroundSize: "256px" }}></div>
-            <div className="relative z-10 flex flex-col text-left">
-              <div className="mb-1 sm:mb-2 md:mb-4 text-sm sm:text-2xl md:text-4xl text-[#FFDEA4]">✦</div>
-              <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#FFDEA4] leading-tight">Need Quick</p>
-              <p className="font-display text-xs sm:text-xl md:text-3xl font-bold text-[#FFDEA4] leading-tight mb-0.5 sm:mb-2 md:mb-3">Solutions</p>
-              <p className="text-[#FFDEA4]/70 text-[6px] sm:text-[10px] md:text-base leading-relaxed font-sans">If you know exactly what you want and need a team that can step in and quickly help you with it</p>
+            <div className="absolute inset-0 border-4 border-double border-[#FFDEA4]/30 rounded-xl m-2 pointer-events-none" />
+            <div className="relative z-10 flex flex-col text-left px-2 mb-2">
+              <div className="mb-1 sm:mb-2 md:mb-4 text-sm sm:text-2xl md:text-4xl text-[#FFDEA4] drop-shadow-md">🛡️</div>
+              <p className="font-display text-xs sm:text-xl md:text-2xl lg:text-3xl font-black uppercase text-[#FFDEA4] leading-tight tracking-wider">Need Quick</p>
+              <p className="font-display text-xs sm:text-xl md:text-2xl lg:text-3xl font-black uppercase text-[#FFDEA4] leading-tight mb-0.5 sm:mb-2 md:mb-3 tracking-wider">Solutions</p>
+              <p className="text-[#FFDEA4]/80 text-[6px] sm:text-[10px] md:text-sm leading-relaxed font-display font-medium">If you know exactly what you want and need a team that can step in and quickly help you with it</p>
             </div>
-            <div className="mt-1 sm:mt-4 md:mt-6 w-4 sm:w-8 md:w-12 h-[1px] md:h-0.5 bg-[#FFDEA4]/20 rounded-full relative z-10" />
+            <div className="mt-1 sm:mt-4 md:mt-6 w-4 sm:w-8 md:w-12 h-[1px] md:h-0.5 bg-[#FFDEA4]/20 rounded-full relative z-10 mx-2" />
           </div>
         </div>
 
