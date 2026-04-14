@@ -38,8 +38,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${cinzel.variable} ${inter.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-neutral-950 text-white overflow-x-hidden">
+      <body
+        className="min-h-full flex flex-col bg-neutral-950 text-white overflow-x-hidden"
+        suppressHydrationWarning
+      >
         <Navbar />
         {children}
       </body>

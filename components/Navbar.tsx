@@ -182,7 +182,8 @@ export default function Navbar() {
                 width={100}
                 height={34}
                 priority
-                className="object-contain h-auto drop-shadow-lg navbar-logo-img"
+                className="object-contain drop-shadow-lg navbar-logo-img"
+                style={{ width: "auto", height: "auto" }}
               />
             </div>
 
@@ -248,11 +249,11 @@ export default function Navbar() {
               Fight for Honor
             </a>
             <a
-              href="#bibliothica"
+              href="#bibliotheca"
               className="navbar-overlay-link"
               onClick={toggleMenu}
             >
-              Bibliothica
+              Bibliotheca
             </a>
             <button className="navbar-overlay-cta" onClick={toggleMenu}>
               Launch App

@@ -5,6 +5,7 @@ import About from "@/components/About";
 import History from "@/components/History";
 import FightForHonor from "@/components/FightForHonor";
 import { Bibliothica } from "@/components/Bibliothica";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -41,6 +42,8 @@ export default function Home() {
         >
           <Bibliothica />
         </Suspense>
+
+        <Footer />
       </div>
     </main>
   );

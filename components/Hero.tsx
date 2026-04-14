@@ -95,6 +95,7 @@ export default function Hero() {
             src="/mascot.webp"
             alt="Raid Arena Lion"
             fill
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="scale-[0.85] md:scale-[1.6]  md:translate-y-[20%] object-contain object-top select-none pointer-events-none"
             priority
           />
